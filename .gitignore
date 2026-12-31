@@ -1,0 +1,19 @@
+# local toolchain (download, never commit)
+/.tools/
+# build output
+/bin/
+/dist/
+# runtime data (encrypted connections, keys)
+/data/
+*.key
+# secrets
+.env
+deploy/dev/.env
+# editors/OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+# WASM build output (make wasm)
+/web/wasm/tsql.wasm.gz
+/web/wasm/wasm_exec.js

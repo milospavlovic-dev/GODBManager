@@ -1,0 +1,27 @@
+#!/bin/bash
+# Opens GODBManager in the browser, and starts it first if it does not run.
+# It lies next to the program; its port is in the file "port".
+dir=$(dirname "$(realpath "$0")")
+port=$(cat "$dir/port" 2>/dev/null || echo 7080)
+link=$dir/data/open-link
+log=$dir/godbmanager.log
+
+up() { (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null; }
+fail() {
+  echo "GODBManager: $1" >&2
+  command -v notify-send >/dev/null && notify-send -i "$dir/icon.svg" GODBManager "$1"
+  exit 1
+}
+
+if ! up; then
+  rm -f "${link:?}"
+  (umask 077; cd "$dir" && setsid nohup ./godbmanager -addr "127.0.0.1:$port" -data "$dir/data" > "$log" 2>&1 < /dev/null &)
+fi
+# The program writes the link once it has the port, and removes it at its end.
+for _ in $(seq 60); do [ -s "$link" ] && up && break; sleep 0.25; done
+up || fail "It did not start. Look at $log"
+[ -s "$link" ] || fail "Port $port is used by another program. Install again with another --port."
+# The link also lets in a browser that has not been used before.
+url=$(cat "$link")
+command -v xdg-open >/dev/null || { echo "Open this link in your browser: $url"; exit 0; }
+exec xdg-open "$url"

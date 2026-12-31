@@ -1,0 +1,136 @@
+/* Design tokens. Colors and spacing only through these variables. */
+:root {
+  color-scheme: light; /* scrollbars and lists of the browser */
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-code: "Cascadia Mono", "JetBrains Mono", Consolas, "DejaVu Sans Mono", monospace;
+  --fs-ui: 13px;
+  --fs-code: 13px;
+  --row-h: 22px;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --radius: 4px;
+
+  --bg: #ffffff;
+  --bg-alt: #f3f4f6;
+  --bg-toolbar: #eef0f3;
+  --fg: #1f2328;
+  --fg-muted: #656d76;
+  --border: #d0d7de;
+  --accent: #0b63ce;
+  --accent-fg: #ffffff;
+  --danger: #c62828;
+  --gutter-fg: #8c959f;
+  --sel: #cfe3ff;
+  --null-bg: #fff8c5;
+  --status-bg: #57606a;
+  --status-fg: #ffffff;
+  --status-err: #b42318;
+  --status-cancel: #8a6d00;
+  /* Syntax colors, after SSMS */
+  --sel-hl: rgb(11 99 206 / 22%);
+  --env-dev: #2e7d32;
+  --env-test: #a15c00;
+  --env-prod: #b3261e;
+  --find: #ffe58a;
+  --find-on: #ffb84d;
+  --find-line: #b36b00;
+  --tk-keyword: #0000ff;
+  --tk-operator: #808080;
+  --tk-function: #ff00ff;
+  --tk-string: #ff0000;
+  --tk-comment: #008000;
+  --tk-number: #1f2328;
+  --tk-variable: #1f2328;
+  --tk-sysproc: #800000;
+  --tk-temptable: #007a7a;
+  --plan-arrow: #9aa0a6;
+  --plan-icon-bg: #e8f0fb;
+  --plan-icon-fg: #0b63ce;
+  --plan-missing: #008000;
+  --dg-line: #6b7078;
+  --dg-border: #8c959f;
+  --dg-head: #dbe7f7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1e1f22;
+    --bg-alt: #26282c;
+    --bg-toolbar: #2b2d31;
+    --fg: #e6e7e9;
+    --fg-muted: #9aa0a6;
+    --border: #3b3e44;
+    --accent: #4c9aff;
+    --accent-fg: #0b0c0e;
+    --danger: #ff6b6b;
+    --gutter-fg: #6b7078;
+    --sel: #264f78;
+    --null-bg: #3d3a1f;
+    --status-bg: #4a4f57;
+    --status-fg: #ffffff;
+    --status-err: #8f2a24;
+    --status-cancel: #6b5600;
+    --sel-hl: rgb(76 154 255 / 30%);
+    --find: #5a4a12;
+    --find-on: #8a5a00;
+    --find-line: #ffc14d;
+    --tk-keyword: #569cd6;
+    --tk-operator: #9b9b9b;
+    --tk-function: #d68fd6;
+    --tk-string: #e5866b;
+    --tk-comment: #6a9955;
+    --tk-number: #b5cea8;
+    --tk-variable: #9cdcfe;
+    --tk-sysproc: #d7a46c;
+    --tk-temptable: #4ec9b0;
+    --plan-arrow: #6b7078;
+    --plan-icon-bg: #2a3442;
+    --plan-icon-fg: #8ab4f8;
+    --plan-missing: #6cc070;
+  --dg-line: #8b9099;
+  --dg-border: #4b5058;
+  --dg-head: #2c3a4d;
+    --dg-line: #8b9099;
+    --dg-border: #4b5058;
+    --dg-head: #2c3a4d;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1e1f22;
+  --bg-alt: #26282c;
+  --bg-toolbar: #2b2d31;
+  --fg: #e6e7e9;
+  --fg-muted: #9aa0a6;
+  --border: #3b3e44;
+  --accent: #4c9aff;
+  --accent-fg: #0b0c0e;
+  --danger: #ff6b6b;
+  --gutter-fg: #6b7078;
+  --sel: #264f78;
+  --null-bg: #3d3a1f;
+  --status-bg: #4a4f57;
+  --status-fg: #ffffff;
+  --status-err: #8f2a24;
+  --status-cancel: #6b5600;
+  --sel-hl: rgb(76 154 255 / 30%);
+  --find: #5a4a12;
+  --find-on: #8a5a00;
+  --find-line: #ffc14d;
+  --tk-keyword: #569cd6;
+  --tk-operator: #9b9b9b;
+  --tk-function: #d68fd6;
+  --tk-string: #e5866b;
+  --tk-comment: #6a9955;
+  --tk-number: #b5cea8;
+  --tk-variable: #9cdcfe;
+  --tk-sysproc: #d7a46c;
+  --tk-temptable: #4ec9b0;
+  --plan-arrow: #6b7078;
+  --plan-icon-bg: #2a3442;
+  --plan-icon-fg: #8ab4f8;
+  --plan-missing: #6cc070;
+}
