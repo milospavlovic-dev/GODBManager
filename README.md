@@ -68,9 +68,11 @@ Two rules hold everywhere:
   replica; on Windows clusters, on Pacemaker and without a cluster. Adding
   a replica or a database to an existing group is not there yet.
 
-| Actual execution plan | Restore | Maintenance plan |
+| Actual execution plan | Database diagram | Activity Monitor |
 |---|---|---|
-| ![Execution plan](docs/screenshots/plan.png) | ![Restore](docs/screenshots/restore.png) | ![Maintenance plan](docs/screenshots/maintenance.png) |
+| ![Execution plan](docs/screenshots/plan.png) | ![Database diagram](docs/screenshots/diagram.png) | ![Activity Monitor](docs/screenshots/activity.png) |
+| **Restore** | **Maintenance plan** | **Always On dashboard** |
+| ![Restore](docs/screenshots/restore.png) | ![Maintenance plan](docs/screenshots/maintenance.png) | ![Always On dashboard](docs/screenshots/alwayson.png) |
 
 ## Requirements
 
